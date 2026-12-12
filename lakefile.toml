@@ -1,0 +1,7 @@
+name = "packing39"
+defaultTargets = ["Packing39"]
+
+[[lean_lib]]
+name = "Packing39"
+srcDir = "lean"
+roots = ["Packing", "Lower", "Bounds", "Sparse", "Exact", "Replay", "Grid"]

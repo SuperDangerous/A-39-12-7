@@ -1,0 +1,161 @@
+% Compile twice with pdfLaTeX. The vector figures are embedded in this source.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,xcolor}
+\usepackage[left=24mm,right=24mm,top=18mm,bottom=22mm,footskip=11mm]{geometry}
+\definecolor{ink}{HTML}{102D40}
+\definecolor{citeblue}{HTML}{175267}
+\usepackage[colorlinks=true,urlcolor=citeblue,linkcolor=citeblue,
+ pdftitle={A(39,12,7) = 21. A computer-assisted bound for binary constant-weight codes},
+ pdfsubject={Draft for review, 12 December 2026}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newcommand{\sectiontitle}[2]{\par\addvspace{10pt}{\noindent\large\bfseries #1\quad #2\par}\nobreak\noindent\ignorespaces}
+\newcommand{\step}[1]{\par\addvspace{4pt}\noindent\textit{#1}\enspace\ignorespaces}
+\newcommand{\refitem}[2]{\par\hangindent=1.65em\noindent\makebox[1.65em][l]{[#1]}#2\par}
+% Coordinates are in PDF points. White borders separate dots from connecting lines.
+\newcommand{\dotat}[2]{\put(#1,#2){\color{white}\circle*{9.3}}\put(#1,#2){\color{ink}\circle*{6.5}}}
+\newcommand{\shapes}{\par\vspace{4pt}\begingroup\setlength{\unitlength}{1bp}%
+\centering\resizebox{.93\linewidth}{!}{\begin{picture}(470,111)(0,13)
+\put(0,0){\pdfliteral{q 1 j 1 J
+ .82 .91 .90 rg 0 .43 .44 RG 1.25 w
+ 75 78 m 138 114 l 138 42 l h B
+ .98 .90 .84 rg .78 .3 .14 RG
+ 96 114 m 159 78 l 96 42 l h B
+ 0 .43 .44 RG 75 78 m 138 114 l 138 42 l h S
+ .065 .18 .25 RG 2.3 w 75 78 m 96 114 l 138 114 l 159 78 l 138 42 l 96 42 l h S Q}}
+\dotat{75}{78}\dotat{96}{114}\dotat{138}{114}\dotat{159}{78}\dotat{138}{42}\dotat{96}{42}
+\put(0,0){\pdfliteral{q 1 J 2.1 w 0 .43 .44 RG
+ 288 48 m 416 48 l 288 78 m 416 78 l 288 108 m 416 108 l S
+ .78 .3 .14 RG 1.55 w 288 48 m 288 108 l 320 48 m 320 108 l 352 48 m 352 108 l 384 48 m 384 108 l 416 48 m 416 108 l S Q}}
+\newcommand{\gridrow}[1]{\dotat{288}{##1}\dotat{320}{##1}\dotat{352}{##1}\dotat{384}{##1}\dotat{416}{##1}}
+\gridrow{48}\gridrow{78}\gridrow{108}
+\put(0,21){\makebox(235,0){\small (a)\enspace Two triples linked by a six-cycle}}
+\put(235,21){\makebox(235,0){\small (b)\enspace Three rows and five columns}}
+\end{picture}}\par\endgroup}
+\begin{document}
+{\centering
+{\fontsize{25}{29}\selectfont $\boldsymbol{A(39,12,7)=21}$\par}
+\vspace{4pt}
+{\large A computer-assisted bound for binary constant-weight codes\par}
+\vspace{8pt}
+Brendan Carroll\par
+{\small\itshape Draft for review, 12 December 2026\par}}
+\vspace{10pt}
+\begingroup
+\leftskip=1.5em\rightskip=1.5em\small
+\noindent\textbf{Abstract.}
+Can a binary code of length 39, constant weight 7 and minimum Hamming distance 12
+contain 22 words? The published bounds are $21\le A(39,12,7)\le22$ [1,2].
+We give a computer-assisted proof of the upper bound 21.
+Stanton, Stone and Ruet d'Auteuil [3] reduced the problem to two incidence patterns.
+An exhaustive search finds no exact cover in the first case. In the second,
+a compatibility graph has clique number at most five, whereas a code of size 22
+would require a clique of size seven.\par
+\endgroup
+
+\sectiontitle{1}{The packing problem}
+Let $A(n,d,w)$ denote the largest size of a binary code of length $n$, minimum
+distance at least $d$ and constant weight $w$. Two words of weight seven with
+supports $B$ and $B'$ have distance $14-2|B\cap B'|$. Thus a code of size 22
+would give 22 seven-element subsets of a 39-element set, no two sharing more than
+one element.
+
+\par\addvspace{5pt}\noindent\textbf{Theorem.} \emph{A family of seven-element subsets of a 39-element set in which
+each pair of elements occurs at most once has size at most 21. This bound is attained.}
+
+\step{Proof.} Suppose that 22 blocks exist. Regard the blocks as points and each of the
+39 coordinates as a line consisting of the blocks containing that coordinate.
+Every point lies on seven lines, and every pair of points lies on at most one line.
+If $n_i$ counts lines of size $i$, the frequency table in [3, Lemma 16, p.~103]
+leaves precisely two possibilities, with all other counts zero.
+\[
+ \text{I.}\quad(n_3,n_4,n_5)=(2,37,0)
+ \qquad\qquad
+ \text{II.}\quad(n_3,n_4,n_5)=(5,31,3).
+\]
+The \emph{deficit} of a point $x$ counts the other points sharing no line with it.
+\begin{equation}
+ \delta(x)=21-\sum_{L\ni x} (|L|-1)=\sum_{L\ni x}(4-|L|).
+\end{equation}
+\shapes
+{\centering\small\textsc{Figure 1.} Forced configurations in cases I and II.\par}
+
+\sectiontitle{2}{Case I. The six-cycle}
+The two triples are disjoint. A common point would have deficit two by (1), but
+every other point of positive deficit would already share a triple with it.
+Each of the six points therefore misses exactly one point of the opposite triple.
+Deleting this perfect matching from $K_{3,3}$ leaves the six-cycle in Fig.~1(a).
+
+Call these six points special and the other 16 ordinary. Each cycle edge lies on
+a line with two ordinary points. Each special point lies on four further lines
+with three ordinary points each. This leaves $37-6-6\cdot4=7$ lines entirely
+on ordinary points. For an ordinary point let $p,t,q$ count its lines with two,
+one and zero special points, respectively. Then $2p+t=6$ and $p+t+q=7$,
+so $q=p+1$ and $1\le q\le4$.
+\newpage
+\step{Enumeration of the seven lines.} Label the lines $1,\ldots,7$. Encode each ordinary
+point by its set of $q$ labels. Two sets share at most one label. Each label occurs
+four times, so $\sum(q-1)=28-16=12$. Enumerate sets of sizes two to four in
+increasing order, enforcing the intersection and multiplicity bounds, until the
+sum reaches 12. Add singleton sets to bring each label to multiplicity four.
+The $4{,}316{,}095$ systems form $1{,}134$ orbits under the action of $S_7$.
+
+\step{Completion.} Assign an ordinary pair to each cycle edge, using each point
+$q-1$ times. Exclude repeated or previously covered pairs and require disjoint
+pairs on adjacent edges. Fix rotation and reflection by placing the least pair
+first and its smaller neighbour second. This gives $805{,}348$ assignments.
+
+The remaining lines must cover each required pair exactly once. Choose a pair with the fewest legal completions. Try every four-point set containing that pair, exactly one special point and no covered pair.
+Remove the six covered pairs and repeat. A pair with no legal completion closes
+the branch. No complete cover occurs in $11{,}893{,}179$ search nodes.
+
+\sectiontitle{3}{Case II. The grid}
+All pairs are covered since $5\cdot3+31\cdot6+3\cdot10=\binom{22}{2}$. By (1),
+each point on a five-point line lies on a triple. Each of the five triples meets
+that line at most once, so each meets it at a different point. No point can then
+lie on two five-point lines. The three five-point lines and five triples form the
+rows and columns of Fig.~1(b), leaving seven points outside the grid.
+
+\step{Projection.} The \emph{trace} of a remaining line is its intersection with the
+grid. It meets each row and column at most once. Each grid point has eight
+partners off its row and column, distributed over five lines. Its trace sizes are
+therefore $(3,3,3,3,1)$ or $(3,3,3,2,2)$. If $s$ points in a row have the first
+pattern, there are $15+s$ three-point traces. Each meets every row, so $s$ is
+the same in all rows. Counting incidences gives $15-3s$ doubles, $3s$ singletons
+and $1-s$ empty traces. Thus $s\in\{0,1\}$.
+
+For each first-row point enumerate all ways to pair eligible points of the
+other two rows to form three-point traces. In the second pattern, one point
+in each row remains to form a double with the first-row point. Reject repeated
+pairs. Unused eligible pairs between the other rows force the remaining doubles.
+Check the patterns and insert singletons and any empty trace. This gives
+$76{,}032$ labelled projections.
+
+\step{Compatibility.} Each outside point requires seven lines whose traces partition
+the grid after empty traces are omitted. List all such seven-sets. Join two sets
+if they share exactly one line. The seven outside points require a clique of
+size seven. Branching on inclusion or exclusion of each vertex, keeping only
+neighbours on inclusion, gives maximum clique size five over all projections.
+This excludes case II and proves the upper bound. The
+\href{https://aeb.win.tue.nl/codes/cwc/d12/a39.12.7.21}{21-word code in [1]}
+attains it.\hfill$\square$
+
+\sectiontitle{4}{Computational verification}
+A second search in case I allowed disjoint cycles. All 352 decompositions were disconnected. In case II a SAT solver excluded all 141
+orbits under row and column permutations. A separate checker verified the
+resulting contradiction certificates.
+
+Lean verified the reduction to two cases and the soundness of the exact-cover and
+clique checkers. Exhaustiveness still relies on the arguments and programs above.
+AI models developed the proof and code. Code and certificates are available on request.
+
+\par\addvspace{8pt}\noindent\textbf{References}\par
+{\fontsize{9.2}{11}\selectfont
+\refitem{1}{A.~E. Brouwer, \href{https://aeb.win.tue.nl/codes/Andw.html\#d12}{Bounds for binary constant weight codes}, $A(n,12,7)$, accessed 12 December 2026.}
+\refitem{2}{R. Montemanni and D.~H. Smith, \href{https://aris.supsi.ch/server/api/core/bitstreams/6260d047-dbaf-43dd-911b-82661b398a13/content\#page=17}{Heuristic construction of constant weight binary codes}, IDSIA-12-07 (2007), Table 12.}
+\refitem{3}{R.~G. Stanton, D.~M.~F. Stone and E.~A. Ruet d'Auteuil,
+\href{https://combinatorialpress.com/article/jcmcc/Volume\%2010/vol-10-paper\%207.pdf\#page=7}{Packings in septuples}, \emph{J. Combin. Math. Combin. Comput.} \textbf{10} (1991), 97--104.}}
+\end{document}
